@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Registro Campaña julio-diciembre 2025</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <style>
+    /* Estilo general del body */
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;   /* Fuente principal de texto */
+  background: linear-gradient(135deg, #008B8B, #DC143C,#006400);  /* Fondo degradado diagonal celeste-azul */
+  margin: 0;        /* Elimina márgenes por defecto */
+  padding: 0;       /* Elimina relleno por defecto */
+  display: flex;    /* Usa flexbox para centrar elementos */
+  flex-direction: column;   /* Ordena los hijos en columna */
+  align-items: center;      /* Centra los hijos horizontalmente */
+  min-height: 100vh;        /* Altura mínima toda la pantalla */
+
+}
+
+/* Contenedor principal del formulario */
+.container {
+  background: #B0E0E6;   /* Fondo blanco */
+  margin-top: 30px;   /* Separación superior */
+  padding: 25px 30px; /* Espaciado interno */
+  border-radius: 15px; /* Bordes redondeados */
+  box-shadow: 0px 8px 20px rgba(0,0,0,0.15); /* Sombra sutil */
+  width: 95%;         /* Ocupa 95% del ancho de la pantalla */
+  max-width: 700px;   /* Máximo ancho fijo */
+  text-align: center; /* Centra texto */
+
+
+}
+
+/* Títulos */
+h4 {
+  color: #800000;     /* Azul fuerte */
+  font-size: 24px;    /* Tamaño grande */
+  margin-bottom: 20px; /* Espaciado inferior */
+  font-weight: 900; /* negrita */
+}
+
+/* Campos de formulario (select, inputs y textarea) */
+select, input[type="number"], textarea {
+  width: 100%;          /* Ocupan todo el ancho disponible */
+  max-width: 500px;     /* Máximo ancho para que no sean enormes */
+  padding: 12px;        /* Espaciado interno */
+  margin: 10px 0;       /* Separación vertical */
+  border: 1px solid #FF8C00; /* Borde gris claro */
+  border-radius: 10px;  /* Bordes redondeados */
+  font-size: 15px;      /* Tamaño del texto */
+  box-sizing: border-box; /* Incluye borde en el ancho total */
+  background:#2F4F4F;  /* Fondo gris muy suave */
+  transition: border 0.3s ease; /* Animación suave en el borde */
+  font-weight: 750; /* negrita */
+  color: yellow;
+
+}
+
+/* Efecto al hacer clic en un campo */
+select:focus, input:focus, textarea:focus {
+  border: 1px solid #66a6ff; /* Borde azul */
+  outline: none;             /* Quita el contorno feo por defecto */
+  background: #A52A2A;          /* Fondo blanco */
+
+}
+
+/* Ajuste de textarea */
+textarea {
+  resize: none;     /* No se puede redimensionar */
+  height: 70px;     /* Altura fija */
+}
+
+/* Estilo uniforme para todos los placeholders */
+::placeholder {
+  color: #4B0082;   /* Azul grisáceo suave */
+  opacity: 1;       /* Asegura que se vea igual en todos los navegadores */
+  font-style: italic; /* Texto en cursiva para diferenciarlo */
+   font-weight: 750; /* negrita */
+}
+
+/* Compatibilidad con navegadores */
+::-webkit-input-placeholder { color: white; font-style: italic; }
+:-ms-input-placeholder { color: #5a8bb5; font-style: italic; }
+::-ms-input-placeholder { color: #5a8bb5; font-style: italic; }
+
+
+
+/* Contenedor de botones */
+.botonera {
+  display: flex;           /* Flexbox para organizar botones */
+  justify-content: center; /* Centra botones */
+  gap: 12px;               /* Espacio entre botones */
+  flex-wrap: wrap;         /* Permite que bajen si no entran en la fila */
+  margin: 20px 0;          /* Margen arriba y abajo */
+}
+
+/* Estilo general de botones */
+.botonera button {
+  border: none;            /* Sin borde */
+  padding: 10px 18px;      /* Espaciado interno */
+  border-radius: 10px;     /* Bordes redondeados */
+  color: #fff;             /* Texto blanco */
+  cursor: pointer;         /* Cursor en forma de mano */
+  font-size: 15px;         /* Tamaño de texto */
+  font-weight: bold;       /* Texto en negrita */
+  display: flex;           /* Flexbox dentro del botón */
+  align-items: center;     /* Centra verticalmente el texto y los íconos */
+  gap: 6px;                /* Espacio entre icono y texto */
+  transition: all 0.3s ease; /* Animación suave en hover */
+}
+
+/* Colores de botones con hover */
+#registrar { background: #28a745; }         /* Verde */
+#registrar:hover { background: #218838; }  /* Verde oscuro */
+
+#editar { background: #ffc107; color: #222; }      /* Amarillo */
+#editar:hover { background: #e0ac06; }             /* Amarillo oscuro */
+
+#eliminar { background: #dc3545; }         /* Rojo */
+#eliminar:hover { background: #c12f36; }  /* Rojo oscuro */
+
+#limpiar { background: #17a2b8; }         /* Celeste */
+#limpiar:hover { background: #138fa6; }  /* Celeste oscuro */
+
+/* Tabla de datos */
+table {
+  width: 100%;              /* Ocupa todo el ancho */
+  margin-top: 20px;         /* Separación superior */
+  border-collapse: collapse; /* Quita espacios entre celdas */
+  border-radius: 10px;      /* Bordes redondeados */
+  overflow: hidden;         /* Oculta bordes cortados */
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1); /* Sombra */
+}
+
+/* Cabecera de tabla */
+thead {
+  background: #004488; /* Azul fuerte */
+  color: white;        /* Texto blanco */
+}
+
+/* Celdas */
+th, td {
+  padding: 10px;              /* Espaciado interno */
+  border-bottom: 1px solid #ddd; /* Línea divisoria */
+  text-align: center;        /* Centrado del contenido */
+}
+
+/* Texto de total */
+#totalSemanal {
+  margin: 20px 0;        /* Separación arriba y abajo */
+  font-size: 18px;       /* Tamaño del texto */
+  font-weight: bold;     /* Negrita */
+  color: #004488;        /* Azul fuerte */
+}
+
+/* --- RESPONSIVIDAD --- */
+@media (max-width: 768px) {  /* Tablets y pantallas medianas */
+  .container {
+    padding: 20px;   /* Menos padding */
+    width: 100%;     /* Ocupa todo el ancho */
+  }
+  h4 { font-size: 20px; }  /* Títulos más pequeños */
+  .botonera { gap: 8px; }  /* Menos espacio entre botones */
+  th, td { font-size: 14px; } /* Texto más pequeño en tablas */
+}
+
+@media (max-width: 480px) {  /* Celulares pequeños */
+  body { padding: 10px; }     /* Más margen lateral */
+  .container { padding: 15px; } /* Contenedor más compacto */
+  h4 { font-size: 18px; }      /* Título más pequeño */
+  select, input, textarea { font-size: 14px; padding: 10px; } /* Inputs más chicos */
+  .botonera button { 
+    flex: 1;   /* Cada botón ocupa todo el ancho disponible */
+    font-size: 14px; 
+    padding: 8px; 
+  }
+  table { font-size: 13px; } /* Texto más chico en la tabla */
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h4>Registro Campaña julio-diciembre 2025</h4>
+
+    <select id="dia">
+      <option value="">Seleccionar día</option>
+      <option>Lunes</option><option>Martes</option><option>Miércoles</option>
+      <option>Jueves</option><option>Viernes</option><option>Sábado</option><option>Domingo</option>
+    </select>
+
+    <select id="horario">
+      <option value="">Seleccionar horario</option>
+      <option>Mañana</option><option>Tarde</option><option>Noche</option>
+    </select>
+
+    <select id="chacra">
+      <option value="">Seleccionar chacra</option>
+      <option>La Peña</option><option>El Letrero</option><option>Bocatoma</option>
+      <option>La Ramada</option><option>Carniche Alto</option><option>Caruaquero</option>
+      <option>Cumbil Alto</option><option>Vallejos</option>
+    </select>
+
+    <select id="patron">
+      <option value="">Seleccionar Patrón</option>
+      <option>Hernán Ramos</option><option>Normain</option><option>David Toro</option>
+      <option>Diomenes</option><option>Cruzado</option><option>Peche</option>
+      <option>Ramirez</option><option>Yoni</option><option>Jacinto</option>
+    </select>
+
+    <select id="trabajo">
+      <option value="">Seleccionar trabajo</option>
+      <option>Palana</option><option>Botada de almacigo</option><option>Abonada</option>
+      <option>Plante</option><option>Funegada</option><option>Desyerbo</option>
+      <option>Echando rando</option><option>Quemando monte</option>
+    </select>
+
+    <input type="number" id="precio" placeholder="Precio">
+    <textarea id="observaciones" placeholder="Observaciones..."></textarea>
+
+    <div class="botonera">
+      <button id="registrar"><i class="fas fa-save"></i> Registrar</button>
+      <button id="editar"><i class="fas fa-edit"></i> Editar</button>
+      <button id="eliminar"><i class="fas fa-trash"></i> Eliminar</button>
+      <button id="limpiar"><i class="fas fa-broom"></i> Limpiar</button>
+    </div>
+
+    <h3>Registros guardados</h3>
+    <table id="tabla">
+      <thead>
+        <tr>
+          <th><input type="checkbox" onclick="seleccionarTodos(this)"></th>
+          <th>N°</th><th>Día</th><th>Horario</th><th>Chacra</th>
+          <th>Patrón</th><th>Trabajo</th><th>Precio</th><th>Observaciones</th><th>Total</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <p id="totalSemanal">Total semanal: S/. 0.00</p>
+  </div>
+
+<script>
+  let registros = JSON.parse(localStorage.getItem("registros")) || [];
+  let indiceEditar = -1;
+
+  function actualizarTabla() {
+    const tbody = document.querySelector("#tabla tbody");
+    tbody.innerHTML = "";
+    let total = 0;
+
+    registros.forEach((reg, index) => {
+      const fila = document.createElement("tr");
+      fila.innerHTML = `
+        <td><input type="checkbox" class="checkFila" data-index="${index}"></td>
+        <td>${index + 1}</td>
+        <td>${reg.dia}</td>
+        <td>${reg.horario}</td>
+        <td>${reg.chacra}</td>
+        <td>${reg.patron}</td>
+        <td>${reg.trabajo}</td>
+        <td>S/. ${parseFloat(reg.precio).toFixed(2)}</td>
+        <td>${reg.observaciones || ""}</td>
+        <td>S/. ${parseFloat(reg.precio).toFixed(2)}</td>
+      `;
+      fila.onclick = (e) => {
+        if (e.target.type !== 'checkbox') cargarDatos(index);
+      };
+      tbody.appendChild(fila);
+      total += parseFloat(reg.precio);
+    });
+
+    document.getElementById("totalSemanal").textContent = "Total semanal: S/. " + total.toFixed(2);
+    localStorage.setItem("registros", JSON.stringify(registros));
+  }
+
+  function seleccionarTodos(source) {
+    document.querySelectorAll('.checkFila').forEach(cb => cb.checked = source.checked);
+  }
+
+  function obtenerDatosFormulario() {
+    return {
+      dia: document.getElementById("dia"),
+      horario: document.getElementById("horario"),
+      chacra: document.getElementById("chacra"),
+      patron: document.getElementById("patron"),
+      trabajo: document.getElementById("trabajo"),
+      precio: document.getElementById("precio"),
+      observaciones: document.getElementById("observaciones")
+    };
+  }
+
+  function validarCampos(campos) {
+    let valido = true;
+    for (let key in campos) {
+      if (key === "observaciones") continue; // observaciones opcional
+      const campo = campos[key];
+      if (!campo.value.trim()) {
+        campo.style.border = "2px solid red";
+        valido = false;
+      } else {
+        campo.style.border = "1px solid #ccc";
+      }
+    }
+    return valido;
+  }
+
+  function registrar() {
+    const campos = obtenerDatosFormulario();
+    if (!validarCampos(campos)) {
+      Swal.fire("Campos incompletos", "Complete todos los campos resaltados en rojo.", "warning");
+      return;
+    }
+    Swal.fire({
+      title: "¿Desea guardar el registro?",
+      icon: "question",
+      showCancelButton: true,
+      confirmButtonText: "Sí, guardar"
+    }).then((result) => {
+      if (result.isConfirmed) {
+        registros.push({
+          dia: campos.dia.value,
+          horario: campos.horario.value,
+          chacra: campos.chacra.value,
+          patron: campos.patron.value.trim(),
+          trabajo: campos.trabajo.value,
+          precio: campos.precio.value,
+          observaciones: campos.observaciones.value.trim()
+        });
+        Swal.fire("¡Registrado!", "Pago registrado correctamente.", "success");
+        actualizarTabla();
+        limpiar();
+      }
+    });
+  }
+
+  function cargarDatos(index) {
+    const reg = registros[index];
+    document.getElementById("dia").value = reg.dia;
+    document.getElementById("horario").value = reg.horario;
+    document.getElementById("chacra").value = reg.chacra;
+    document.getElementById("patron").value = reg.patron;
+    document.getElementById("trabajo").value = reg.trabajo;
+    document.getElementById("precio").value = reg.precio;
+    document.getElementById("observaciones").value = reg.observaciones || "";
+    indiceEditar = index;
+  }
+
+  function editar() {
+    if (indiceEditar === -1) {
+      Swal.fire("Atención", "Seleccione un registro para editar.", "info");
+      return;
+    }
+    const campos = obtenerDatosFormulario();
+    if (!validarCampos(campos)) {
+      Swal.fire("Campos incompletos", "Complete todos los campos resaltados en rojo.", "warning");
+      return;
+    }
+    Swal.fire({
+      title: "¿Desea editar este registro?",
+      icon: "question",
+      showCancelButton: true,
+      confirmButtonText: "Sí, editar"
+    }).then((result) => {
+      if (result.isConfirmed) {
+        registros[indiceEditar] = {
+          dia: campos.dia.value,
+          horario: campos.horario.value,
+          chacra: campos.chacra.value,
+          patron: campos.patron.value.trim(),
+          trabajo: campos.trabajo.value,
+          precio: campos.precio.value,
+          observaciones: campos.observaciones.value.trim()
+        };
+        Swal.fire("Editado", "Registro editado correctamente.", "success");
+        actualizarTabla();
+        limpiar();
+      }
+    });
+  }
+
+  function eliminar() {
+    const seleccionados = Array.from(document.querySelectorAll(".checkFila:checked"));
+    if (seleccionados.length === 0) {
+      Swal.fire("Atención", "Seleccione al menos un registro para eliminar.", "info");
+      return;
+    }
+    Swal.fire({
+      title: `¿Eliminar ${seleccionados.length} registro(s)?`,
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonText: "Sí, eliminar"
+    }).then((result) => {
+      if (result.isConfirmed) {
+        const indices = seleccionados.map(cb => parseInt(cb.getAttribute("data-index")));
+        indices.sort((a, b) => b - a).forEach(i => registros.splice(i, 1));
+        Swal.fire("Eliminado", "Registro(s) eliminado(s) correctamente.", "success");
+        actualizarTabla();
+        limpiar();
+      }
+    });
+  }
+
+  function limpiar() {
+    const campos = obtenerDatosFormulario();
+    for (let key in campos) {
+      campos[key].value = "";
+      campos[key].style.border = "1px solid #ccc";
+    }
+    indiceEditar = -1;
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    actualizarTabla();
+    document.getElementById("registrar").addEventListener("click", registrar);
+    document.getElementById("editar").addEventListener("click", editar);
+    document.getElementById("eliminar").addEventListener("click", eliminar);
+    document.getElementById("limpiar").addEventListener("click", limpiar);
+  });
+</script>
+</body>
+</html>
